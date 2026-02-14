@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render "form" %>
+
+<div>
+  <%= link_to "Edit this post", edit_habit_post_path(@post) %> |
+  <%= link_to "Back to habit", habit_path(@habit) %>
+
+  <%= button_to "Destroy this post", habit_post_path(@habit, @post), method: :delete %>
+</div>

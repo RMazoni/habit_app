@@ -1,10 +1,41 @@
 <p style="color: green"><%= notice %></p>
 
-<%= render @habit %>
+<h1><%= @habit.name %></h1>
+
+<p class="participants">
+  users avatars
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <%= @habit.description %>
+</p>
 
 <div>
-  <%= link_to "Edit this habit", edit_habit_path(@habit) %> |
-  <%= link_to "Back to habits", habits_path %>
+  <%= link_to "Edit", edit_habit_path(@habit) %> |
+  <%= link_to "Back", habits_path %>
 
-  <%= button_to "Destroy this habit", @habit, method: :delete %>
+  <%= button_to "Destroy", @habit, method: :delete %>
 </div>
+
+<section class="stats_container">
+  <h2>Stats (indivudual and group)</h2>
+</section>
+
+<section class="posts_container">
+  <div class="title-link">
+    <h2>Posts</h2>
+    <%= link_to "New post", new_habit_post_path(@habit) %>
+  </div>
+
+  <div class="posts_each">
+    <% @habit.posts.each do |post| %>
+      <%= link_to habit_post_path(@habit, post) do %>
+        <div>
+          <%= post.title %>:
+          <%= post.description %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</section>
