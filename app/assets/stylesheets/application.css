@@ -36,6 +36,9 @@ h1 {
   height: 100px;
 }
 
+.posts_container {
+  position: relative;
+}
 .posts_container .title-link {
   display: flex;
   justify-content: space-between;
@@ -43,11 +46,11 @@ h1 {
 }
 
 .title-link a {
-  margin-left: auto;
+  position: absolute;
 }
 
 .title-link h2 {
-  margin-left: auto;
+  margin: auto;
 }
 
 .participants {
