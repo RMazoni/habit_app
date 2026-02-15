@@ -10,11 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_14_183831) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_15_185259) do
   create_table "comments", force: :cascade do |t|
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "post_id", null: false
+    t.index ["post_id"], name: "index_comments_on_post_id"
   end
 
   create_table "habits", force: :cascade do |t|
@@ -34,5 +36,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_14_183831) do
     t.index ["habit_id"], name: "index_posts_on_habit_id"
   end
 
+  add_foreign_key "comments", "posts"
   add_foreign_key "posts", "habits"
 end

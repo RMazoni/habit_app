@@ -12,3 +12,11 @@
 
   <%= button_to "Destroy this post", habit_post_path(@habit, @post), method: :delete %>
 </div>
+
+<section class="comments_container">
+  <h2>Comments</h2>
+  <%= form_with(model: @comment) do |form| %>
+    <%= form.label :comment, style: "display: block" %>
+    <%= form.text_area :comment %>
+  <% end %>
+</section>
