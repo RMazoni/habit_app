@@ -1,10 +1,6 @@
 class CommentsController < ApplicationController
   before_action :set_comment, only: %i[ show edit update destroy ]
-
-  # GET /comments or /comments.json
-  def index
-    @comments = Comment.all
-  end
+  before_action :set_post
 
   # GET /comments/1 or /comments/1.json
   def show
@@ -63,8 +59,12 @@ class CommentsController < ApplicationController
       @comment = Comment.find(params.expect(:id))
     end
 
+    def set_post
+      @post = Post.find(params.expect(:post_id))
+    end
+
     # Only allow a list of trusted parameters through.
     def comment_params
-      params.fetch(:comment, {})
+      params.expect(comment: [ :description, :post_id ])
     end
 end

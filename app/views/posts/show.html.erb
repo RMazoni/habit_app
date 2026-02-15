@@ -15,8 +15,7 @@
 
 <section class="comments_container">
   <h2>Comments</h2>
-  <%= form_with(model: @comment) do |form| %>
-    <%= form.label :comment, style: "display: block" %>
-    <%= form.text_area :comment %>
+  <% @post.comments.each do |comment| %>
+    <p><%= comment.description %></p>
   <% end %>
 </section>
