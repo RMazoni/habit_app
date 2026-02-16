@@ -1,6 +1,7 @@
 class CommentsController < ApplicationController
   before_action :set_comment, only: %i[ show edit update destroy ]
   before_action :set_post
+  before_action :set_habit
 
   # GET /comments/1 or /comments/1.json
   def show
@@ -13,6 +14,7 @@ class CommentsController < ApplicationController
 
   # GET /comments/1/edit
   def edit
+    @habit = @post.habit
   end
 
   # POST /comments or /comments.json
@@ -21,7 +23,7 @@ class CommentsController < ApplicationController
 
     respond_to do |format|
       if @comment.save
-        format.html { redirect_to @comment, notice: "Comment was successfully created." }
+        format.html { redirect_to habit_post_path(@habit, @post), notice: "Comment was successfully created." }
         format.json { render :show, status: :created, location: @comment }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -34,7 +36,7 @@ class CommentsController < ApplicationController
   def update
     respond_to do |format|
       if @comment.update(comment_params)
-        format.html { redirect_to @comment, notice: "Comment was successfully updated.", status: :see_other }
+        format.html { redirect_to habit_post_path(@habit, @post), notice: "Comment was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @comment }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -48,7 +50,7 @@ class CommentsController < ApplicationController
     @comment.destroy!
 
     respond_to do |format|
-      format.html { redirect_to comments_path, notice: "Comment was successfully destroyed.", status: :see_other }
+      format.html { redirect_to habit_post_path(@habit, @post), notice: "Comment was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -61,6 +63,10 @@ class CommentsController < ApplicationController
 
     def set_post
       @post = Post.find(params.expect(:post_id))
+    end
+
+    def set_habit
+      @habit = @post.habit
     end
 
     # Only allow a list of trusted parameters through.

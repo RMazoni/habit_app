@@ -15,7 +15,10 @@
 
 <section class="comments_container">
   <h2>Comments</h2>
+  <%= link_to "New comment", new_habit_post_comment_path(@habit, @post) %>
   <% @post.comments.each do |comment| %>
     <p><%= comment.description %></p>
+    <%= link_to "Edit", edit_habit_post_comment_path(@habit, @post, comment) %>
+    <%= button_to "Delete", habit_post_comment_path(@habit, @post, comment), method: :delete %>
   <% end %>
 </section>
