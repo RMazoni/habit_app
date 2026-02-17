@@ -57,3 +57,21 @@ h1 {
   text-align: center;
   margin-top: 0px;
 }
+
+.habits_cards_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5em;
+  justify-content: center;
+}
+
+#habit_card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  padding: 2px;
+}
+
+#habit_card p {
+  flex-grow: 1;
+}
