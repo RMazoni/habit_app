@@ -1,14 +1,4 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
-
+/* ------------------ GLOBAL -------------- */
 body {
   max-width: 1000px;
   margin: auto;
@@ -27,37 +17,21 @@ h1 {
   margin-bottom: 5px;
 }
 
-.stats_container {
-  border: 1px solid black;
-  margin: 10px 0;
-}
-.stats_container h2 {
-  text-align: center;
-  height: 100px;
+a {
+  text-decoration: none;
 }
 
-.posts_container {
-  position: relative;
-}
-.posts_container .title-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+a:link,
+a:visited,
+a:focus {
+  color: black;
 }
 
-.title-link a {
-  position: absolute;
+a:hover {
+  color: gray;
 }
 
-.title-link h2 {
-  margin: auto;
-}
-
-.participants {
-  text-align: center;
-  margin-top: 0px;
-}
-
+/* ------------------ HABIT_INDEX -------------- */
 .habits_cards_container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -74,4 +48,73 @@ h1 {
 
 #habit_card p {
   flex-grow: 1;
+}
+
+/* ------------------ HABIT_SHOW -------------- */
+.habit_menu {
+  display: flex;
+  justify-content: space-between;
+}
+
+.habit_description{
+  max-width: 700px;
+  margin: auto;
+  height: 150px;
+  padding: 5px;
+  box-shadow: black 0 0 .7px .1px;
+}
+
+.posts_container {
+  position: relative;
+}
+
+.posts_container .title-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0px;
+}
+
+.posts_container .title-link a {
+  position: absolute;
+}
+
+.posts_container .title-link h2 {
+  margin: auto;
+}
+
+.participants {
+  text-align: center;
+  margin-top: 0px;
+}
+
+.post_line {
+  margin: auto;
+  box-shadow: black 0 0 .7px 0.1px;
+  padding: 5px;
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas: 
+    "post-title post-date"
+    "post-author post-date"
+}
+
+.post_title {
+  margin: 0;
+  grid-area: post-title;
+  align-self: end;
+}
+
+.post_date {
+  grid-area: post-date;
+  align-self: center;
+  justify-self: end;
+}
+
+.post_author {
+  margin: 0;
+  grid-area: post-author;
+  align-self: start;
 }
