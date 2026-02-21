@@ -8,6 +8,7 @@ class HabitsController < ApplicationController
 
   # GET /habits/1 or /habits/1.json
   def show
+    @posts = @habit.posts.order(created_at: :desc)
   end
 
   # GET /habits/new

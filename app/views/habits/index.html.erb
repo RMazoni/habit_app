@@ -2,16 +2,15 @@
 
 <% content_for :title, "Habits" %>
 
-<h1>Habits</h1>
-
+<h1>Habits you're building</h1>
+<%= link_to "New habit", new_habit_path %>
 <div class="habits_cards_container">
   <% @habits.each do |habit| %>
-    <div id="habit_card">
-      <strong><%= habit.name %></strong>
-      <p>
-        <%= habit.description %>
-      </p>
-      <%= link_to "Show this habit", habit %>
-    </div>
+    <%= link_to habit do %>
+      <div id="habit_card">
+        <strong><%= habit.name %></strong>
+        <p>users avatars</p>
+      </div>
+    <% end %>
   <% end %>
 </div>

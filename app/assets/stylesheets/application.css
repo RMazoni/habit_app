@@ -33,21 +33,24 @@ a:hover {
 
 /* ------------------ HABIT_INDEX -------------- */
 .habits_cards_container {
+  margin-top: 30px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5em;
-  justify-content: center;
+  gap: 1em;
+  align-items: center;
 }
 
 #habit_card {
-  display: flex;
-  flex-direction: column;
   border: 1px solid black;
   padding: 2px;
-}
-
-#habit_card p {
-  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  margin: auto;
 }
 
 /* ------------------ HABIT_SHOW -------------- */

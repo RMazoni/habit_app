@@ -24,12 +24,12 @@
     </div>
 
     <div class="posts_each">
-      <% @habit.posts.each do |post| %>
+      <% @posts.each do |post| %>
         <%= link_to habit_post_path(@habit, post) do %>
           <div class="post_line">
             <p class="post_title"><%= post.title %></p>
-            <p class="post_date"><%= post.created_at.to_date %></p>
-            <p class="post_author">by: Rodrigo Mazoni</p>
+            <p class="post_date"><%= post.created_at.strftime("%d/%m/%Y - %H:%M")%></p>
+            <p class="post_author">Rodrigo Mazoni</p>
           </div>
         <% end %>
       <% end %>
